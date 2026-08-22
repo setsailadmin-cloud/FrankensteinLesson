@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frankenstein Lesson 8 Interactive Portal (Ch. 17–19)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        slate: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090d16 !important;
+            color: #f1f5f9 !important;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-serif { font-family: 'Merriweather', serif; }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        .perspective { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flip-card-inner { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+
+        .tab-content { display: block; }
+        .tab-content.hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
+
+    <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur border-b border-slate-800 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-slate-950 font-bold text-xl shadow-md font-cinzel">
+                    F
+                </div>
+                <div>
+                    <h1 class="font-cinzel font-bold text-lg sm:text-xl text-slate-100 tracking-wide flex items-center gap-2">
+                        <span>Frankenstein</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 font-sans font-medium">Lesson 8</span>
+                    </h1>
+                    <p class="text-xs text-slate-400 font-serif italic">Chapters XVII–XIX • The Creature's Demand & Victor's Reluctance</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleTeacherKey()" id="teacher-key-btn" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-key text-amber-400"></i>
+                    <span id="key-btn-text">Show Exemplar Keys</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-slate-950 border-t border-slate-800/80 overflow-x-auto custom-scrollbar">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex space-x-1 sm:space-x-2 py-2 text-xs sm:text-sm font-medium whitespace-nowrap">
+                <button onclick="switchTab('hwreview')" id="nav-hwreview" class="nav-btn active px-3.5 py-1.5 rounded-md text-amber-400 bg-amber-500/10 border border-amber-500/30 font-semibold flex items-center space-x-2">
+                    <i class="fa-solid fa-clipboard-check"></i><span>1. Homework Review (L7)</span>
+                </button>
+                <button onclick="switchTab('closereading')" id="nav-closereading" class="nav-btn px-3.5 py-1.5 rounded-md text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent flex items-center space-x-2">
+                    <i class="fa-solid fa-book-open"></i><span>2. Close Reading (Ch. 17–19)</span>
+                </button>
+                <button onclick="switchTab('literary')" id="nav-literary" class="nav-btn px-3.5 py-1.5 rounded-md text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent flex items-center space-x-2">
+                    <i class="fa-solid fa-scale-balanced"></i><span>3. Literary Focus: Ethical Crisis</span>
+                </button>
+                <button onclick="switchTab('homework')" id="nav-homework" class="nav-btn px-3.5 py-1.5 rounded-md text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent flex items-center space-x-2">
+                    <i class="fa-solid fa-pen-nib text-amber-500"></i><span>4. Writing Homework</span>
+                </button>
+                <button onclick="switchTab('preview')" id="nav-preview" class="nav-btn px-3.5 py-1.5 rounded-md text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent flex items-center space-x-2">
+                    <i class="fa-solid fa-forward text-amber-400"></i><span>5. Next Lesson Preview (Ch. 20–24)</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- ================= TAB 1: HOMEWORK REVIEW (L7 QUIZ & WRITING REVIEW) ================= -->
+        <section id="section-hwreview" class="tab-content space-y-8">
+            <div class="border-b border-slate-800 pb-4">
+                <div class="flex items-center space-x-2 text-xs font-mono text-amber-400">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Lesson 7 Homework Review • Chapters 14–16</span>
+                </div>
+                <h2 class="font-cinzel text-2xl font-bold text-slate-100 mt-1">Vocabulary Quiz & Writing Review</h2>
+                <p class="text-sm text-slate-400 font-serif">Test your mastery of Lesson 7 vocabulary and review the synthesis response exemplar before diving into Chapters 17–19.</p>
+            </div>
+
+            <!-- Part A: Quick Vocabulary Quiz -->
+            <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-6 shadow-xl">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <span class="text-xs font-mono text-amber-400 uppercase tracking-wider font-bold">Part A • Quick Check</span>
+                        <h3 class="font-cinzel text-lg font-bold text-slate-100">Lesson 7 Vocabulary Master Quiz</h3>
+                    </div>
+                    <div id="quiz-score-badge" class="px-3 py-1 bg-slate-900 border border-slate-800 rounded-lg text-xs font-mono text-slate-300">
+                        Score: <span id="quiz-score" class="text-amber-400 font-bold">0</span> / 5
+                    </div>
+                </div>
+
+                <div class="space-y-6" id="quiz-container">
+                    <!-- Quiz Q1 -->
+                    <div class="quiz-q p-4 bg-slate-900/60 rounded-lg border border-slate-800 space-y-3">
+                        <p class="text-xs sm:text-sm font-serif text-slate-200">
+                            <strong>1.</strong> The judge’s condemnation of Safie’s father was described as exceptionally <span class="text-amber-400 font-bold">flagrant</span> because:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-serif">
+                            <button onclick="checkAnswer(1, 'A', false)" class="q1-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">A. It was subtle and largely ignored by the Parisian public.</button>
+                            <button onclick="checkAnswer(1, 'B', true)" class="q1-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">B. It was conspicuously and shockingly unjust, driven by prejudice and wealth.</button>
+                            <button onclick="checkAnswer(1, 'C', false)" class="q1-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">C. It was delivered with great mercy and compassion.</button>
+                            <button onclick="checkAnswer(1, 'D', false)" class="q1-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">D. It granted Safie's family total immunity from the government.</button>
+                        </div>
+                        <div id="q1-feedback" class="hidden text-xs font-serif italic pt-1"></div>
+                    </div>
+
+                    <!-- Quiz Q2 -->
+                    <div class="quiz-q p-4 bg-slate-900/60 rounded-lg border border-slate-800 space-y-3">
+                        <p class="text-xs sm:text-sm font-serif text-slate-200">
+                            <strong>2.</strong> As the Creature studied books in the woods, his emotional states shifted from ecstatic joy into the lowest <span class="text-amber-400 font-bold">dejection</span>. What does <em>dejection</em> mean?
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-serif">
+                            <button onclick="checkAnswer(2, 'A', false)" class="q2-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">A. Violent and unrestrained physical rage.</button>
+                            <button onclick="checkAnswer(2, 'B', false)" class="q2-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">B. Arrogant pride in one's personal achievements.</button>
+                            <button onclick="checkAnswer(2, 'C', true)" class="q2-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">C. A state of low spirits, sadness, or depression from disappointment.</button>
+                            <button onclick="checkAnswer(2, 'D', false)" class="q2-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">D. Intellectual curiosity regarding scientific phenomena.</button>
+                        </div>
+                        <div id="q2-feedback" class="hidden text-xs font-serif italic pt-1"></div>
+                    </div>
+
+                    <!-- Quiz Q3 -->
+                    <div class="quiz-q p-4 bg-slate-900/60 rounded-lg border border-slate-800 space-y-3">
+                        <p class="text-xs sm:text-sm font-serif text-slate-200">
+                            <strong>3.</strong> Why did the Creature delay approaching the blind patriarch De Lacey until he gained more <span class="text-amber-400 font-bold">sagacity</span>?
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-serif">
+                            <button onclick="checkAnswer(3, 'A', true)" class="q3-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">A. He wanted to gain keen perception, good judgment, and persuasive wisdom.</button>
+                            <button onclick="checkAnswer(3, 'B', false)" class="q3-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">B. He needed physical weaponry to defend himself against Felix.</button>
+                            <button onclick="checkAnswer(3, 'C', false)" class="q3-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">C. He was waiting for Safie to leave the cottage permanently.</button>
+                            <button onclick="checkAnswer(3, 'D', false)" class="q3-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">D. He wished to acquire material wealth and affluence first.</button>
+                        </div>
+                        <div id="q3-feedback" class="hidden text-xs font-serif italic pt-1"></div>
+                    </div>
+
+                    <!-- Quiz Q4 -->
+                    <div class="quiz-q p-4 bg-slate-900/60 rounded-lg border border-slate-800 space-y-3">
+                        <p class="text-xs sm:text-sm font-serif text-slate-200">
+                            <strong>4.</strong> After saving a girl from drowning in a river, the Creature was shot in the shoulder. He called this human response a bitter <span class="text-amber-400 font-bold">recompense</span> for his kindness. What is a <em>recompense</em>?
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-serif">
+                            <button onclick="checkAnswer(4, 'A', false)" class="q4-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">A. A formal apology made in public.</button>
+                            <button onclick="checkAnswer(4, 'B', true)" class="q4-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">B. Compensation or reward given in return for an action or sacrifice.</button>
+                            <button onclick="checkAnswer(4, 'C', false)" class="q4-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">C. An accidental coincidence caused by severe weather.</button>
+                            <button onclick="checkAnswer(4, 'D', false)" class="q4-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">D. A sacred religious blessing.</button>
+                        </div>
+                        <div id="q4-feedback" class="hidden text-xs font-serif italic pt-1"></div>
+                    </div>
+
+                    <!-- Quiz Q5 -->
+                    <div class="quiz-q p-4 bg-slate-900/60 rounded-lg border border-slate-800 space-y-3">
+                        <p class="text-xs sm:text-sm font-serif text-slate-200">
+                            <strong>5.</strong> After being shot, the Creature sank on the grass in the "sick <span class="text-amber-400 font-bold">impotence</span> of despair." Here, <em>impotence</em> indicates that he felt:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-serif">
+                            <button onclick="checkAnswer(5, 'A', false)" class="q5-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">A. Overwhelming physical strength and arrogance.</button>
+                            <button onclick="checkAnswer(5, 'B', false)" class="q5-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">B. A burning desire to seek forgiveness from Victor.</button>
+                            <button onclick="checkAnswer(5, 'C', true)" class="q5-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">C. Complete helplessness, lacking power or strength to alter his miserable fate.</button>
+                            <button onclick="checkAnswer(5, 'D', false)" class="q5-opt p-2.5 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded text-slate-300 transition">D. Indifference toward both life and death.</button>
+                        </div>
+                        <div id="q5-feedback" class="hidden text-xs font-serif italic pt-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part B: Writing Assignment Review -->
+            <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-6 shadow-xl">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <span class="text-xs font-mono text-amber-400 uppercase tracking-wider font-bold">Part B • Synthesis Essay Review & AP Rubric Analysis</span>
+                        <h3 class="font-cinzel text-lg font-bold text-slate-100">Lesson 7 Writing Homework Feedback & Teacher Annotations</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleAnnotations()" id="toggle-annotations-btn" class="px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 text-xs font-semibold font-mono flex items-center space-x-2 transition">
+                            <i class="fa-solid fa-comment-dots"></i>
+                            <span id="annotation-btn-text">Hide Teacher Annotations</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/80 border border-slate-800 rounded-lg space-y-2 text-xs text-slate-300 font-serif">
+                    <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[11px]">Lesson 7 Prompt Refresher:</p>
+                    <p class="italic">"Explain how the Creature's study of human history and society directly makes him what he eventually becomes. What is the primary disadvantage of his education?"</p>
+                </div>
+
+                <!-- AP 6-Point Scale Score Breakdown Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3.5 bg-slate-900 rounded-lg border border-emerald-500/30 space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-emerald-400 font-mono text-[11px]">Row A: Thesis</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-mono font-bold">1 / 1 Pt</span>
+                        </div>
+                        <p class="text-slate-300 font-serif text-[11px]">Establishes a clear, defensible thesis claiming education strips innocence while equipping him with tools for malice.</p>
+                    </div>
+                    <div class="p-3.5 bg-slate-900 rounded-lg border border-amber-500/30 space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-amber-400 font-mono text-[11px]">Row B: Evidence & Commentary</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-800 text-[10px] font-mono font-bold">4 / 4 Pts</span>
+                        </div>
+                        <p class="text-slate-300 font-serif text-[11px]">Integrates direct textual evidence (Volney, Felix, Safie) and explains the mechanism connecting knowledge to psychological rage.</p>
+                    </div>
+                    <div class="p-3.5 bg-slate-900 rounded-lg border border-purple-500/30 space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-purple-400 font-mono text-[11px]">Row C: Sophistication</span>
+                            <span class="px-2 py-0.5 rounded bg-purple-950 text-purple-400 border border-purple-800 text-[10px] font-mono font-bold">1 / 1 Pt</span>
+                        </div>
+                        <p class="text-slate-300 font-serif text-[11px]">Demonstrates complex literary reasoning regarding the human paradox and the double-edged sword of unbefriended literacy.</p>
+                    </div>
+                </div>
+
+                <!-- Teacher Exemplar Response Model with Interactive Annotations -->
+                <div class="p-6 bg-slate-900 border-l-4 border-amber-500 rounded-r-xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <span class="font-bold text-amber-400 text-xs font-mono uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-star text-amber-400"></i>
+                            <span>Annotated High-Scoring Model Synthesis Essay (AP Score: 6/6)</span>
+                        </span>
+                        <span class="text-[10px] font-mono text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2.5 py-1 rounded-full font-bold">
+                            Total: 6 / 6 Points
+                        </span>
+                    </div>
+
+                    <div class="text-xs sm:text-sm font-serif text-slate-200 leading-relaxed space-y-3">
+                        <!-- Paragraph Section 1: Thesis -->
+                        <div class="p-2.5 rounded hover:bg-slate-800/50 transition">
+                            <span class="bg-emerald-900/30 border-b-2 border-emerald-400 text-slate-100">
+                                "The Creature’s education through Volney’s <em>Ruins of Empires</em> serves as a double-edged sword that strips away his initial innocence while equipping him with the intellectual tools for malice."
+                            </span>
+                            <div class="teacher-annotation mt-2 p-2.5 bg-emerald-950/70 border border-emerald-800/80 rounded-lg text-emerald-300 text-[11px] font-sans flex items-start gap-2">
+                                <i class="fa-solid fa-feather text-emerald-400 mt-0.5"></i>
+                                <div>
+                                    <strong class="font-mono text-emerald-400 uppercase tracking-wider block text-[10px]">Teacher Note • Row A (Defensible Thesis):</strong>
+                                    Clear, analytical thesis statement. It directly addresses both halves of the prompt: the transformation into malice and the dual nature ("double-edged sword") of his education.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paragraph Section 2: Textual Evidence & Paradox -->
+                        <div class="p-2.5 rounded hover:bg-slate-800/50 transition">
+                            <span class="bg-amber-900/30 border-b-2 border-amber-400 text-slate-100">
+                                "By observing Felix instruct Safie, the Creature discovers the central human paradox: that man can be simultaneously 'so powerful, so virtuous and magnificent, yet so vicious and base.' The primary disadvantage of his self-directed education is that knowledge deprives him of blissful ignorance."
+                            </span>
+                            <div class="teacher-annotation mt-2 p-2.5 bg-amber-950/70 border border-amber-800/80 rounded-lg text-amber-300 text-[11px] font-sans flex items-start gap-2">
+                                <i class="fa-solid fa-quote-left text-amber-400 mt-0.5"></i>
+                                <div>
+                                    <strong class="font-mono text-amber-400 uppercase tracking-wider block text-[10px]">Teacher Note • Row B (Evidence & Textual Integration):</strong>
+                                    Seamless integration of direct textual quotes ("so powerful, so virtuous...") directly from Chapter 13–14. Notice how quotes are woven into the sentence structure rather than dropped in isolation.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paragraph Section 3: Line of Reasoning & Commentary -->
+                        <div class="p-2.5 rounded hover:bg-slate-800/50 transition">
+                            <span class="bg-amber-900/30 border-b-2 border-amber-400 text-slate-100">
+                                "Before acquiring literacy, his suffering was purely physical; upon understanding social structures, property laws, and domestic ties, his anguish becomes acutely psychological. Knowledge reveals to him his own absolute solitude—that he possesses neither wealth, family, nor a recognizable human form."
+                            </span>
+                            <div class="teacher-annotation mt-2 p-2.5 bg-amber-950/70 border border-amber-800/80 rounded-lg text-amber-300 text-[11px] font-sans flex items-start gap-2">
+                                <i class="fa-solid fa-diagram-project text-amber-400 mt-0.5"></i>
+                                <div>
+                                    <strong class="font-mono text-amber-400 uppercase tracking-wider block text-[10px]">Teacher Note • Row B (Sustained Commentary):</strong>
+                                    Strong line of reasoning contrasting physical vs. psychological pain. The student explains *how* knowledge causes emotional suffering rather than merely stating that it does.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paragraph Section 4: Sophistication & Conclusion -->
+                        <div class="p-2.5 rounded hover:bg-slate-800/50 transition">
+                            <span class="bg-purple-900/30 border-b-2 border-purple-400 text-slate-100">
+                                "Furthermore, by learning about history’s bloodiest conquests and judicial cruelties, the Creature inadvertently learns how to commit murder and revenge. When human society violently rejects his attempts at peaceful communion, he converts this intellectual knowledge into destructive action... Thus, education does not civilize the Creature; rather, it provides him with a conscious vocabulary for his rage."
+                            </span>
+                            <div class="teacher-annotation mt-2 p-2.5 bg-purple-950/70 border border-purple-800/80 rounded-lg text-purple-300 text-[11px] font-sans flex items-start gap-2">
+                                <i class="fa-solid fa-lightbulb text-purple-400 mt-0.5"></i>
+                                <div>
+                                    <strong class="font-mono text-purple-400 uppercase tracking-wider block text-[10px]">Teacher Note • Row C (Sophistication & Nuance):</strong>
+                                    Presents a memorable concluding insight ("vocabulary for his rage"). Synthesizes the central theme that education without social acceptance produces articulate destruction rather than civilization.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AP Self-Checklist Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-2">
+                    <div class="p-3 bg-slate-900 rounded border border-slate-800 space-y-1">
+                        <span class="text-amber-400 font-bold font-mono block">1. Defensible Thesis</span>
+                        <p class="text-slate-400 font-serif">Did your response establish that knowledge converted his physical isolation into psychological anguish?</p>
+                    </div>
+                    <div class="p-3 bg-slate-900 rounded border border-slate-800 space-y-1">
+                        <span class="text-amber-400 font-bold font-mono block">2. Textual Evidence</span>
+                        <p class="text-slate-400 font-serif">Did you integrate terms like <em>paradox</em>, <em>virtuous</em>, or <em>vicious and base</em> directly from Chapter 13–14?</p>
+                    </div>
+                    <div class="p-3 bg-slate-900 rounded border border-slate-800 space-y-1">
+                        <span class="text-amber-400 font-bold font-mono block">3. Line of Reasoning</span>
+                        <p class="text-slate-400 font-serif">Did you explain how learning about human crime gave him the mental framework to commit murder?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: CLOSE READING (CH. 17–19) ================= -->
+        <section id="section-closereading" class="tab-content hidden space-y-8">
+            <div class="border-b border-slate-800 pb-4">
+                <div class="flex items-center space-x-2 text-xs font-mono text-amber-400">
+                    <i class="fa-solid fa-align-left"></i>
+                    <span>Close Reading • 10 Core Questions (Ch. 17–19)</span>
+                </div>
+                <h2 class="font-cinzel text-2xl font-bold text-slate-100 mt-1">Chapters 17–19 Guided Textual Analysis</h2>
+                <p class="text-sm text-slate-400 font-serif">Analyze the Creature's bargaining on the glacier, Victor's procrastination, the travel to England, and the Gothic retreat to Scotland.</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Q1 (Ch. 17) -->
+                <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Question 1 • Ch. XVII</span>
+                        <button onclick="toggleAnswer('ans-1')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                            <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-100 font-serif">
+                        What, according to the creature, is the cause of his wickedness and what will be the remedy?
+                    </h3>
+                    <div class="space-y-3">
+                        <textarea id="student-q1" rows="3" oninput="saveResponse('q1')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Type your analytical response here..."></textarea>
+                        
+                        <div id="ans-1" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                            <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">Exemplar Answer Key:</p>
+                            <p class="italic">"The creature's loneliness and isolation are the causes of its wickedness. When it has the mate, it will be happy, good, and together they will leave humankind alone."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 (Ch. 17) -->
+                <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Question 2 • Ch. XVII</span>
+                        <button onclick="toggleAnswer('ans-2')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                            <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-100 font-serif">
+                        What does Victor suggest is a creator's obligation to his creation?
+                    </h3>
+                    <div class="space-y-3">
+                        <textarea id="student-q2" rows="3" oninput="saveResponse('q2')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Type your analytical response here..."></textarea>
+                        
+                        <div id="ans-2" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                            <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">Exemplar Answer Key:</p>
+                            <p class="italic">"At the very least, the creator must make it possible for the creation to be happy."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 (Ch. 17) -->
+                <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Question 3 • Ch. XVII</span>
+                        <button onclick="toggleAnswer('ans-3')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                            <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-100 font-serif">
+                        Why does Victor refuse to make a female monster? Do you feel he is justified in his refusal?
+                    </h3>
+                    <div class="space-y-3">
+                        <textarea id="student-q3" rows="3" oninput="saveResponse('q3')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Type your analytical response here..."></textarea>
+                        
+                        <div id="ans-3" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                            <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">Exemplar Answer Key:</p>
+                            <p class="italic">"He refuses to make a female because he is afraid that the two creatures (and potentially their offspring) would destroy the world. Answers will vary regarding his justification."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 (Ch. 18) -->
+                <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Question 4 • Ch. XVIII</span>
+                        <button onclick="toggleAnswer('ans-4')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                            <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-100 font-serif">
+                        What is different about Victor's solitude at the beginning of Chapter XVIII from his solitude while first creating the monster?
+                    </h3>
+                    <div class="space-y-3">
+                        <textarea id="student-q4" rows="3" oninput="saveResponse('q4')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Type your analytical response here..."></textarea>
+                        
+                        <div id="ans-4" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                            <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">Exemplar Answer Key:</p>
+                            <p class="italic">"The solitude he seeks now is calming and natural. When he was creating the monster, his solitude was in his attic with his instruments. This time he is postponing his task, while before he was working fanatically at it. This time he is sadder and more fearful."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q5 (Ch. 18) -->
+                <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Question 5 • Ch. XVIII</span>
+                        <button onclick="toggleAnswer('ans-5')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                            <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-100 font-serif">
+                        What does Victor's father think is the cause of Victor's present anxiety?
+                    </h3>
+                    <div class="space-y-3">
+                        <textarea id="student-q5" rows="3" oninput="saveResponse('q5')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Type your analytical response here..."></textarea>
+                        
+                        <div id="ans-5" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                            <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">Exemplar Answer Key:</p>
+                            <p class="italic">"He believes that Victor has met someone else to marry and is worried about disappointing both Mr. Frankenstein and Elizabeth by not wedding Elizabeth."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q6 (Ch. 18) -->
+                <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Question 6 • Ch. XVIII</span>
+                        <button onclick="toggleAnswer('ans-6')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                            <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-100 font-serif">
+                        What are some of the reasons Victor feels he must go to England to complete his task?
+                    </h3>
+                    <div class="space-y-3">
+                        <textarea id="student-q6" rows="3" oninput="saveResponse('q6')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Type your analytical response here..."></textarea>
+                        
+                        <div id="ans-6" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                            <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">Exemplar Answer Key:</p>
+                            <p class="italic">"Not only are the philosophers who have the information he needs in England, but he also wishes to protect his family from having to see him in the throes of anxiety while creating another monster."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q7 (Ch. 19) -->
+                <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Question 7 • Ch. XIX</span>
+                        <button onclick="toggleAnswer('ans-7')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                            <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-100 font-serif">
+                        Describe Victor's feelings as he journeys through England in Chapter XIX.
+                    </h3>
+                    <div class="space-y-3">
+                        <textarea id="student-q7" rows="3" oninput="saveResponse('q7')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Type your analytical response here..."></textarea>
+                        
+                        <div id="ans-7" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                            <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">Exemplar Answer Key:</p>
+                            <p class="italic">"He does not feel that he is good company because there is a bothersome barrier between him and his fellow men."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q8 (Ch. 19) -->
+                <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Question 8 • Ch. XIX</span>
+                        <button onclick="toggleAnswer('ans-8')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                            <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-100 font-serif">
+                        What is Victor's big fear in delaying his trip and task?
+                    </h3>
+                    <div class="space-y-3">
+                        <textarea id="student-q8" rows="3" oninput="saveResponse('q8')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Type your analytical response here..."></textarea>
+                        
+                        <div id="ans-8" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                            <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">Exemplar Answer Key:</p>
+                            <p class="italic">"He is afraid that the monster might get angry that he is taking so long and take it out on one of his loved ones."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q9 (Ch. 19) -->
+                <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Question 9 • Ch. XIX</span>
+                        <button onclick="toggleAnswer('ans-9')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                            <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-100 font-serif">
+                        What style of literature describes the place where Victor begins to work in Scotland? Why?
+                    </h3>
+                    <div class="space-y-3">
+                        <textarea id="student-q9" rows="3" oninput="saveResponse('q9')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Type your analytical response here..."></textarea>
+                        
+                        <div id="ans-9" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                            <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">Exemplar Answer Key:</p>
+                            <p class="italic">"Gothic. It is a desolate and forbidding landscape to mirror the horrible task he must complete."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q10 (Ch. 19) -->
+                <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Question 10 • Ch. XIX</span>
+                        <button onclick="toggleAnswer('ans-10')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                            <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-100 font-serif">
+                        How is his creation of this second monster different from his first creation in Ingolstadt?
+                    </h3>
+                    <div class="space-y-3">
+                        <textarea id="student-q10" rows="3" oninput="saveResponse('q10')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Type your analytical response here..."></textarea>
+                        
+                        <div id="ans-10" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                            <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">Exemplar Answer Key:</p>
+                            <p class="italic">"Before he had worked day and night with passion to complete it. Now he can't even bear to enter his laboratory some days."</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: LITERARY FOCUS (ETHICAL CRISIS & GOTHIC SETTING) ================= -->
+        <section id="section-literary" class="tab-content hidden space-y-8">
+            <div class="border-b border-slate-800 pb-4">
+                <div class="flex items-center space-x-2 text-xs font-mono text-amber-400">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Key Literary Focus • Chapters 17–19</span>
+                </div>
+                <h2 class="font-cinzel text-2xl font-bold text-slate-100 mt-1">The Creator's Ethical Crisis & Gothic Landscape</h2>
+                <p class="text-sm text-slate-400 font-serif">Analyze Victor's moral dilemma between duty to his creation versus duty to humanity, paired with Shelley's contrasting settings.</p>
+            </div>
+
+            <!-- Concept Banner -->
+            <div class="p-6 rounded-xl bg-slate-950 border border-amber-500/30 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 space-y-3 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded font-mono text-xs font-bold uppercase">AP Literature Core Method</span>
+                    <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-brain mr-1"></i>Moral Philosophy & Romantic Setting</span>
+                </div>
+                <h3 class="font-cinzel text-xl font-bold text-slate-100">The Dual Obligations of the Creator</h3>
+                <p class="text-xs text-slate-300 font-serif leading-relaxed">
+                    Chapters 17–19 force Victor into an agonizing ethical paralysis. He is caught between two irreconcilable moral duties: <strong>his obligation as a creator</strong> to grant his creature a companion and end his suffering, versus <strong>his obligation as a human being</strong> to protect his family and future generations from a potential species of monsters.
+                </p>
+            </div>
+
+            <!-- 2 Key Dynamics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+                <!-- Dynamic 1: Moral Dilemma -->
+                <div class="p-5 bg-slate-950 border border-slate-800 rounded-xl space-y-3 hover:border-amber-500/40 transition-colors">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] font-mono text-amber-400 uppercase tracking-wider">The Ethical Conflict</span>
+                            <h4 class="font-cinzel text-lg font-bold text-slate-100">Duty to Creation vs. Duty to Society</h4>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-400 border border-slate-800 text-[10px] font-mono">Ethical Philosophy</span>
+                    </div>
+                    <p class="text-slate-300 font-serif leading-relaxed">
+                        The Creature rightfully demands happiness, reminding Victor: <em>"Did I request thee, Maker, from my clay to mould me man?"</em> Victor acknowledges his creator's debt, yet fears that fulfilling it will unleash an insurmountable evil upon mankind.
+                    </p>
+                    <div class="p-3 bg-slate-900 rounded border border-slate-800 font-serif italic text-slate-400 text-[11px]">
+                        "For the first time, also, I felt what the duties of a creator towards his creature were, and that I ought to render him happy before I complained of his wickedness."
+                    </div>
+                </div>
+
+                <!-- Dynamic 2: Setting Contrast -->
+                <div class="p-5 bg-slate-950 border border-slate-800 rounded-xl space-y-3 hover:border-amber-500/40 transition-colors">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] font-mono text-amber-400 uppercase tracking-wider">Setting & Symbolism</span>
+                            <h4 class="font-cinzel text-lg font-bold text-slate-100">The Picturesque Rhine vs. Barren Orkneys</h4>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-400 border border-slate-800 text-[10px] font-mono">Gothic Environment</span>
+                    </div>
+                    <p class="text-slate-300 font-serif leading-relaxed">
+                        Shelley contrasts the fertile, lively beauty of the Rhine River (symbolizing Clerval's vibrant innocence) with the cold, desolate, rocky isolation of the Orkney Islands (symbolizing Victor's psychological decay and horrific undertaking).
+                    </p>
+                    <div class="p-3 bg-slate-900 rounded border border-slate-800 font-serif italic text-slate-400 text-[11px]">
+                        "I looked on the sea, it was wild and tempestuous... On the whole island there were but three miserable huts, and one of these was vacant when I arrived."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reflection Task -->
+            <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-xl">
+                <div class="flex justify-between items-center">
+                    <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs">Interactive Reflection Task</span>
+                    <button onclick="toggleAnswer('ans-literary-lab')" class="text-xs text-slate-400 hover:text-amber-400 flex items-center space-x-1">
+                        <i class="fa-solid fa-eye"></i><span>Toggle Exemplar Key</span>
+                    </button>
+                </div>
+
+                <h3 class="text-base font-semibold text-slate-100 font-serif">
+                    Critical Dilemma Reflection: Is Victor morally justified in agreeing to build the female creature in Chapter 17, or is he making a fatal error in judgment?
+                </h3>
+
+                <div class="space-y-3">
+                    <textarea id="student-literary" rows="4" oninput="saveResponse('literary_reflection')" class="w-full p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Analyze whether Victor acts out of moral responsibility or cowardly fear when he agrees to the Creature's terms..."></textarea>
+                    
+                    <div id="ans-literary-lab" class="ans-box hidden p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-lg text-xs text-slate-300 space-y-2 font-serif">
+                        <p class="font-bold text-amber-400 font-sans uppercase tracking-wider text-[10px]">AP Literature Exemplar Key:</p>
+                        <p class="italic">
+                            Victor's decision is deeply flawed because it is born of compulsion and terror rather than authentic ethical clarity. While he correctly realizes that he owes a duty to his creation, his primary motivation in conceding is the Creature's violent ultimatum against his family. By agreeing without resolving his fundamental disgust, Victor ensures that his second creation will be executed under intense psychological trauma and dilatory hesitation, setting the stage for catastrophic betrayal on the island.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: WRITING HOMEWORK (ESSAY PROMPT) ================= -->
+        <section id="section-homework" class="tab-content hidden space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+                <div class="flex items-center space-x-2 text-xs font-mono text-amber-400">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span>Synthesis Essay • 150–300 Words</span>
+                </div>
+                <h2 class="font-cinzel text-2xl font-bold text-slate-100 mt-1">Analytical Writing Homework</h2>
+                <p class="text-sm text-slate-400 font-serif">Craft a formal analytical paragraph evaluating Victor Frankenstein's moral dilemma in Chapters 17–19.</p>
+            </div>
+
+            <!-- Prompt Box -->
+            <div class="p-6 bg-slate-950 border border-slate-800 rounded-xl space-y-4 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono text-xs font-bold uppercase">Lesson 8 Homework Prompt</span>
+                    <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-clock mr-1"></i>Target: 150 – 300 words</span>
+                </div>
+
+                <div class="space-y-2">
+                    <h3 class="font-cinzel text-lg font-bold text-slate-100">
+                        Prompt: The Weight of Procrastination & Moral Duty
+                    </h3>
+                    <p class="text-xs text-slate-300 font-serif leading-relaxed">
+                        In Chapters 17–19, Victor Frankenstein suffers from overwhelming <strong>melancholy</strong>, <strong>repugnance</strong>, and <strong>dilatory hesitation</strong> as he delays fulfilling his promise to construct a female companion. 
+                        <br><br>
+                        In a well-developed response (150–300 words), analyze how Victor's procrastination exposes his internal conflict between his <em>duty as a creator</em> to relieve his monster's suffering and his <em>duty as a human</em> to protect society. How does his retreat to the desolate Orkney Islands symbolize his total isolation from humanity?
+                    </p>
+                </div>
+
+                <!-- Textarea with Live Word Counter -->
+                <div class="space-y-2">
+                    <textarea id="essay-input" rows="10" oninput="updateWordCount()" class="w-full p-4 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-xs sm:text-sm font-serif leading-relaxed focus:outline-none focus:border-amber-500 custom-scrollbar" placeholder="Begin your synthesis response here... Ensure you incorporate direct textual vocabulary (e.g., concede, dilatory, repugnance, penury) and AP analytical reasoning."></textarea>
+                    
+                    <div class="flex items-center justify-between text-xs font-mono px-1">
+                        <div id="word-count-badge" class="text-slate-400">
+                            Word Count: <span id="word-count" class="font-bold text-slate-200">0</span> / 150–300 words
+                        </div>
+                        <div id="word-status" class="text-amber-500 font-semibold">
+                            Minimum 150 words required
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Criteria & Guidance -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-2">
+                    <div class="p-3 bg-slate-900/60 rounded border border-slate-800/80 space-y-1">
+                        <span class="font-bold text-amber-400 block font-mono">Writing Success Criteria:</span>
+                        <ul class="list-disc list-inside text-slate-400 space-y-1 font-serif">
+                            <li>Formulate a defensible thesis on Victor's psychological paralysis.</li>
+                            <li>Integrate at least two Lesson 8 vocabulary terms accurately.</li>
+                            <li>Analyze how the desolate setting of the Orkneys reflects his internal state.</li>
+                        </ul>
+                    </div>
+                    <div class="p-3 bg-slate-900/60 rounded border border-slate-800/80 space-y-1">
+                        <span class="font-bold text-amber-400 block font-mono">Teacher Exemplar Note:</span>
+                        <p class="text-slate-400 font-serif">
+                            Students should contrast Victor's noble outward intentions with his cowardly delay. His choice of the barren Orkneys illustrates that creating life under terror isolates the scientist as completely as the creature he made.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 6: NEXT LESSON PREVIEW (CH. 20–24) ================= -->
+        <section id="section-preview" class="tab-content hidden space-y-8">
+            <div class="border-b border-slate-800 pb-4">
+                <div class="flex items-center space-x-2 text-xs font-mono text-amber-400">
+                    <i class="fa-solid fa-forward"></i>
+                    <span>Lesson 9 Preview • Chapters 20–24</span>
+                </div>
+                <h2 class="font-cinzel text-2xl font-bold text-slate-100 mt-1">Looking Ahead: The Final Destruction & Confrontation</h2>
+                <p class="text-sm text-slate-400 font-serif">Prepare for Lesson 9 by previewing the pivotal climax, destruction of the mate, deadly vows, and key vocabulary.</p>
+            </div>
+
+            <!-- Teaser Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+                    <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold">Chapter 20 Climax</span>
+                    <h3 class="font-cinzel text-sm font-bold text-slate-100">The Destruction of the Mate</h3>
+                    <p class="text-xs text-slate-400 font-serif">Victor tears the female creature to pieces in front of the window. The Creature delivers his infamous curse: <em>"I shall be with you on your wedding-night."</em></p>
+                </div>
+
+                <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+                    <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold">Chapter 21 Tragedy</span>
+                    <h3 class="font-cinzel text-sm font-bold text-slate-100">The Murder of Henry Clerval</h3>
+                    <p class="text-xs text-slate-400 font-serif">Washing ashore in Ireland, Victor is accused of murder after Henry Clerval's strangled body is discovered on the coast.</p>
+                </div>
+
+                <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+                    <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold">Chapters 22–24 Resolution</span>
+                    <h3 class="font-cinzel text-sm font-bold text-slate-100">The Wedding Night & Arctic Pursuit</h3>
+                    <p class="text-xs text-slate-400 font-serif">The tragic fulfillment of the Creature's promise, Elizabeth's death, and Victor's endless chase across the frozen Arctic ice sheet.</p>
+                </div>
+            </div>
+
+            <!-- Lesson 9 Preview Vocabulary (12 Interactive Flip Cards) -->
+            <div class="space-y-4 pt-4 border-t border-slate-800">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-cinzel text-lg font-bold text-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-amber-400"></i>
+                        <span>Lesson 9 Vocabulary Preview (Chapters 20–21 • 12 Terms)</span>
+                    </h3>
+                    <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-hand-pointer mr-1"></i>Hover / Tap cards to reveal definitions</span>
+                </div>
+
+                <!-- 12 Vocabulary Flip Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+
+                    <!-- Word 1: sophisms -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 20</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">noun</span>
+                                </div>
+                                <h4 class="font-cinzel text-xl font-bold text-center text-slate-100">sophisms</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> clever but misleading or deceptive arguments; reasoning that appears valid but is actually flawed.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"...moved by the sophisms of the being I had created..."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 2: presentiment -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 20</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">noun</span>
+                                </div>
+                                <h4 class="font-cinzel text-lg font-bold text-center text-slate-100">presentiment</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> a strong feeling that something is about to happen, especially something unpleasant; a premonition.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"I felt a presentiment of who it was..."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 3: irresolution -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 20</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">noun</span>
+                                </div>
+                                <h4 class="font-cinzel text-lg font-bold text-center text-slate-100">irresolution</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> the state of being uncertain or unable to make a decision; indecisiveness.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"The hour of my irresolution is past..."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 4: exasperate -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 20</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">verb</span>
+                                </div>
+                                <h4 class="font-cinzel text-lg font-bold text-center text-slate-100">exasperate</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> to irritate or provoke someone to a high degree; to make a situation worse or more intense.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"...your words will only exasperate my rage."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 5: inexorable -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 20</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">adj</span>
+                                </div>
+                                <h4 class="font-cinzel text-lg font-bold text-center text-slate-100">inexorable</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> impossible to stop or prevent; not able to be persuaded by any argument or plea; relentless.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"...Leave me – I am inexorable."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 6: insatiate -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 20</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">adj</span>
+                                </div>
+                                <h4 class="font-cinzel text-xl font-bold text-center text-slate-100">insatiate</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> impossible to satisfy; never having enough; always wanting more.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"...sacrificed to his insatiate revenge."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 7: atrocious -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 20</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">adj</span>
+                                </div>
+                                <h4 class="font-cinzel text-lg font-bold text-center text-slate-100">atrocious</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> horrifyingly wicked or cruel; shockingly bad or unpleasant.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"...an act of the basest and most atrocious selfishness."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 8: debility -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 20</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">noun</span>
+                                </div>
+                                <h4 class="font-cinzel text-xl font-bold text-center text-slate-100">debility</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> physical weakness or lack of strength; a state of feebleness, especially caused by illness.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"As I was in a state of extreme debility..."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 9: ignominy -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 20</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">noun</span>
+                                </div>
+                                <h4 class="font-cinzel text-xl font-bold text-center text-slate-100">ignominy</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> public shame or disgrace; deeply embarrassing and dishonourable treatment.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"...all fear of ignominy or death."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 10: augury -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 21</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">noun</span>
+                                </div>
+                                <h4 class="font-cinzel text-xl font-bold text-center text-slate-100">augury</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> an omen or sign of things to come; the practice of interpreting signs to predict the future.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"...drew an unfavourable augury from my manner."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 11: torpor -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 21</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">noun</span>
+                                </div>
+                                <h4 class="font-cinzel text-xl font-bold text-center text-slate-100">torpor</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> a state of physical or mental inactivity; sluggishness or numbness; extreme lethargy.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"My general state of feeling was a torpor..."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word 12: paroxysms -->
+                    <div class="flip-card h-48 perspective cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full duration-500 transform-style-3d">
+                            <div class="absolute inset-0 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between backface-hidden shadow-lg">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-mono text-amber-400">Ch. 21</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-mono">noun</span>
+                                </div>
+                                <h4 class="font-cinzel text-lg font-bold text-center text-slate-100">paroxysms</h4>
+                                <p class="text-[10px] text-center text-slate-500 font-mono">Hover to flip definition</p>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden shadow-xl text-xs">
+                                <p class="text-slate-200 font-serif leading-tight"><strong>Def:</strong> sudden and violent outbursts of emotion or action; a sudden attack or intensification of a disease.</p>
+                                <p class="text-[10px] font-serif italic text-amber-400/90 leading-tight">"...interrupted but by paroxysms of anguish and despair."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-800/80 bg-slate-950 py-6 text-center text-xs text-slate-500 font-serif">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-2">
+            <div class="text-[11px] font-mono text-slate-600">AP Literature & Composition Standard • Lesson 8 Interactive Portal</div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let showAllKeys = false;
+        let showAnnotations = true;
+        let quizScore = 0;
+        const answeredQ = {1: false, 2: false, 3: false, 4: false, 5: false};
+
+        // Toggle Teacher Annotations in Writing Review
+        function toggleAnnotations() {
+            showAnnotations = !showAnnotations;
+            const annotations = document.querySelectorAll('.teacher-annotation');
+            const btnText = document.getElementById('annotation-btn-text');
+
+            annotations.forEach(ann => {
+                if (showAnnotations) ann.classList.remove('hidden');
+                else ann.classList.add('hidden');
+            });
+
+            if (btnText) {
+                btnText.innerText = showAnnotations ? "Hide Teacher Annotations" : "Show Teacher Annotations";
+            }
+        }
+
+        // Tab Navigation
+        function switchTab(tabName) {
+            const sections = document.querySelectorAll('.tab-content');
+            sections.forEach(sec => sec.classList.add('hidden'));
+
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('text-amber-400', 'bg-amber-500/10', 'border-amber-500/30', 'font-semibold');
+                btn.classList.add('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-900', 'border-transparent');
+            });
+
+            const activeSection = document.getElementById(`section-${tabName}`);
+            if (activeSection) activeSection.classList.remove('hidden');
+
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.add('text-amber-400', 'bg-amber-500/10', 'border-amber-500/30', 'font-semibold');
+                activeBtn.classList.remove('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-900', 'border-transparent');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Quiz Logic
+        function checkAnswer(qNum, selectedOption, isCorrect) {
+            if (answeredQ[qNum]) return; // Prevent re-answering
+            answeredQ[qNum] = true;
+
+            const buttons = document.querySelectorAll(`.q${qNum}-opt`);
+            buttons.forEach(btn => btn.disabled = true);
+
+            const feedback = document.getElementById(`q${qNum}-feedback`);
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                quizScore++;
+                document.getElementById('quiz-score').innerText = quizScore;
+                feedback.className = "text-xs font-serif italic pt-1 text-emerald-400 font-semibold";
+                feedback.innerText = "Correct! Excellent mastery of Lesson 7 vocabulary.";
+            } else {
+                feedback.className = "text-xs font-serif italic pt-1 text-rose-400 font-semibold";
+                feedback.innerText = "Incorrect. Review the vocabulary list in Lesson 7.";
+            }
+        }
+
+        // Toggle Single Answer Key
+        function toggleAnswer(id) {
+            const box = document.getElementById(id);
+            if (box) box.classList.toggle('hidden');
+        }
+
+        // Toggle Master Exemplar Keys
+        function toggleTeacherKey() {
+            showAllKeys = !showAllKeys;
+            const keys = document.querySelectorAll('.ans-box');
+            const btnText = document.getElementById('key-btn-text');
+
+            keys.forEach(key => {
+                if (showAllKeys) key.classList.remove('hidden');
+                else key.classList.add('hidden');
+            });
+
+            if (btnText) {
+                btnText.innerText = showAllKeys ? "Hide Exemplar Keys" : "Show Exemplar Keys";
+            }
+        }
+
+        // Search Filter for Vocab
+        function filterVocab() {
+            const query = document.getElementById('vocab-search').value.toLowerCase();
+            const cards = document.querySelectorAll('#vocab-grid .vocab-card');
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(query)) card.style.display = 'block';
+                else card.style.display = 'none';
+            });
+        }
+
+        // Live Word Counter
+        function updateWordCount() {
+            const text = document.getElementById('essay-input').value.trim();
+            const words = text ? text.split(/\s+/).filter(w => w.length > 0).length : 0;
+            
+            const wordCountEl = document.getElementById('word-count');
+            const wordStatusEl = document.getElementById('word-status');
+
+            if (wordCountEl) wordCountEl.innerText = words;
+
+            if (wordStatusEl) {
+                if (words < 150) {
+                    wordStatusEl.innerText = `Minimum 150 words required (${150 - words} more needed)`;
+                    wordStatusEl.className = "text-amber-500 font-semibold";
+                } else if (words >= 150 && words <= 300) {
+                    wordStatusEl.innerText = "Target word count met! Excellent length.";
+                    wordStatusEl.className = "text-emerald-400 font-semibold";
+                } else {
+                    wordStatusEl.innerText = `Exceeds target limit (${words - 300} words over 300 max)`;
+                    wordStatusEl.className = "text-rose-400 font-semibold";
+                }
+            }
+            saveResponse('essay_homework');
+        }
+
+        // Local Storage Autosave
+        function saveResponse(key) {
+            const val = document.getElementById(key === 'essay_homework' ? 'essay-input' : (key === 'literary_reflection' ? 'student-literary' : `student-${key}`));
+            if (val) {
+                try {
+                    localStorage.setItem(`frankenstein_l8_${key}`, val.value);
+                } catch(e){}
+            }
+        }
+
+        // Load Saved Responses
+        window.addEventListener('DOMContentLoaded', () => {
+            const keys = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','literary_reflection','essay_homework'];
+            keys.forEach(key => {
+                try {
+                    const saved = localStorage.getItem(`frankenstein_l8_${key}`);
+                    if (saved) {
+                        const input = document.getElementById(key === 'essay_homework' ? 'essay-input' : (key === 'literary_reflection' ? 'student-literary' : `student-${key}`));
+                        if (input) {
+                            input.value = saved;
+                            if (key === 'essay_homework') updateWordCount();
+                        }
+                    }
+                } catch(e){}
+            });
+        });
+    </script>
+</body>
+</html>
